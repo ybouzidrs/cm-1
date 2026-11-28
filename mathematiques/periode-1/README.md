@@ -20,3 +20,7 @@ Dossier `evaluation-decimaux-2/` : même structure que la première évaluation 
 ## Évaluation : multiplier par 10, 100, 20, 200, 50, 500… (pages 52-53)
 
 Dossier `evaluation-multiplication/` : sujet (3 pages A4) et corrigé (4 pages A4) séparés, notée sur 30 (note sur 20 = note sur 30 × 2 ÷ 3). Multiplier par 10 et 100, la chaîne des multiplications, le nombre manquant, multiplier par 20, 50 et 500 en écrivant les étapes, calcul rapide, compléter les multiplications, le tableau × 50 / × 500, décomposer (× 21, × 31, × 51), quatre problèmes, puis la multiplication posée par un nombre à un chiffre et à trois chiffres, avec deux problèmes.
+
+## Évaluation de géométrie : droites perpendiculaires et parallèles (pages 122 et 124)
+
+Dossier `evaluation-droites/` : sujet et corrigé séparés (4 pages A4 chacun), notée sur 20. Les figures sont tracées avec des angles exacts pour que l'élève vérifie avec l'équerre et la règle sur la feuille imprimée (imprimer à 100 %, sans « ajuster à la page »). Vocabulaire, perpendiculaires ou non (6 figures), parallèles ou non (6 figures), lire une figure, tracer une perpendiculaire passant par un point (sur la droite et hors de la droite), tracer une parallèle en deux étapes, vrai ou faux, et une justification.
