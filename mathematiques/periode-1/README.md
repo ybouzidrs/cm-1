@@ -24,3 +24,9 @@ Dossier `evaluation-multiplication/` : sujet (3 pages A4) et corrigé (4 pages A
 ## Évaluation de géométrie : droites perpendiculaires et parallèles (pages 122 et 124)
 
 Dossier `evaluation-droites/` : sujet et corrigé séparés (4 pages A4 chacun), notée sur 20. Les figures sont tracées avec des angles exacts pour que l'élève vérifie avec l'équerre et la règle sur la feuille imprimée (imprimer à 100 %, sans « ajuster à la page »). Vocabulaire, perpendiculaires ou non (6 figures), parallèles ou non (6 figures), lire une figure, tracer une perpendiculaire passant par un point (sur la droite et hors de la droite), tracer une parallèle en deux étapes, vrai ou faux, et une justification.
+
+## Évaluation 2 de géométrie : droites perpendiculaires et parallèles
+
+Dossier `evaluation-droites-2/` : même leçon, autres figures et autres questions (sujet et corrigé de 4 pages A4 chacun, sur 20). Imprimer à 100 %.
+
+Pour refaire les PDF d'une évaluation : `python3 <dossier>/generer.py <dossier> sciences/periode-1/evaluation/generer.py`, puis `node outils/pdf.js <dossier> evaluation-sujet evaluation-corrige`.
