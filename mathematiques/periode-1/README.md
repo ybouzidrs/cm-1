@@ -30,3 +30,7 @@ Dossier `evaluation-droites/` : sujet et corrigé séparés (4 pages A4 chacun),
 Dossier `evaluation-droites-2/` : même leçon, autres figures et autres questions (sujet et corrigé de 4 pages A4 chacun, sur 20). Imprimer à 100 %.
 
 Pour refaire les PDF d'une évaluation : `python3 <dossier>/generer.py <dossier> sciences/periode-1/evaluation/generer.py`, puis `node outils/pdf.js <dossier> evaluation-sujet evaluation-corrige`.
+
+## Évaluation de géométrie : axes de symétrie et figures (pages 126 et 134)
+
+Dossier `evaluation-symetrie/` : sujet et corrigé séparés (4 pages A4 chacun), notée sur 20. Vocabulaire, axe de symétrie ou pas (6 figures), nombre d'axes (carré, rectangle, triangle équilatéral, losange, trapèze, quadrilatère quelconque), figures symétriques ou pas, compléter par symétrie sur quadrillage (5 mm), décrire une figure codée, associer figures et descriptions, construire un carré, ses diagonales et le cercle passant par ses sommets. Imprimer à 100 %.
