@@ -12,3 +12,7 @@ Contenu, d'après la leçon G4 et la carte mentale : le nom des signes, le rôle
 ## Évaluation 2 de grammaire : la ponctuation
 
 Dossier `evaluation-ponctuation-2/` : une deuxième évaluation sur la même leçon, avec d'autres exercices (sujet et corrigé séparés, 3 pages A4 chacun, notée sur 20) : « Qui suis-je ? », le type de phrase d'après la ponctuation, le rôle des signes dans un texte, choisir le bon signe, les parenthèses, la chasse aux erreurs (dont les majuscules), ponctuer un texte, et transformer une phrase déclarative en phrase interrogative et en phrase exclamative.
+
+## Évaluation d'orthographe : leçons O6 à O10
+
+Dossier `evaluation-orthographe/` : sujet et corrigé séparés (3 pages A4 chacun), notée sur 20. Le pluriel des noms, des adjectifs et des verbes (O6), ou / où (O7), g / gu (O8), g / ge (O9), son / sont (O10), et un petit texte à corriger.
