@@ -29,3 +29,7 @@ Dossier `evaluation/` :
 - `evaluation-sujet.pdf` : le sujet pour l'élève (3 pages A4, noté sur 20, avec la grille de compétences)
 - `evaluation-corrige.pdf` : le corrigé et le barème pour l'enseignant (3 pages A4), séparé du sujet
 - les versions `.html` des deux documents et `generer.py`, le script qui les produit
+
+## Évaluation : les séismes
+
+Dossier `evaluation-seismes/` : sujet (4 pages A4) et corrigé (3 pages A4) séparés, notée sur 20. Les séismes en chiffres, « Qui suis-je ? » (séisme, plaques tectoniques, foyer, épicentre, ondes sismiques), légender un schéma de séisme, les mouvements des plaques (coulissent, s'éloignent, collision), texte à trous sur la cause des séismes, vrai ou faux, trois villages et l'épicentre, et une réponse rédigée à la question « Quelle est la cause des séismes ? ».
