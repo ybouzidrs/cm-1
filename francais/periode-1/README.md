@@ -16,3 +16,7 @@ Dossier `evaluation-ponctuation-2/` : une deuxième évaluation sur la même le�
 ## Évaluation d'orthographe : leçons O6 à O10
 
 Dossier `evaluation-orthographe/` : sujet et corrigé séparés (3 pages A4 chacun), notée sur 20. Le pluriel des noms, des adjectifs et des verbes (O6), ou / où (O7), g / gu (O8), g / ge (O9), son / sont (O10), et un petit texte à corriger.
+
+## Évaluation 2 d'orthographe : leçons O6 à O10
+
+Dossier `evaluation-orthographe-2/` : même structure que la première évaluation d'orthographe, avec d'autres mots, d'autres phrases et un autre texte à corriger (sujet et corrigé de 3 pages A4, sur 20).
