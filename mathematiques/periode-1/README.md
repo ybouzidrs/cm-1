@@ -34,3 +34,7 @@ Pour refaire les PDF d'une évaluation : `python3 <dossier>/generer.py <dossier>
 ## Évaluation de géométrie : axes de symétrie et figures (pages 126 et 134)
 
 Dossier `evaluation-symetrie/` : sujet et corrigé séparés (4 pages A4 chacun), notée sur 20. Vocabulaire, axe de symétrie ou pas (6 figures), nombre d'axes (carré, rectangle, triangle équilatéral, losange, trapèze, quadrilatère quelconque), figures symétriques ou pas, compléter par symétrie sur quadrillage (5 mm), décrire une figure codée, associer figures et descriptions, construire un carré, ses diagonales et le cercle passant par ses sommets. Imprimer à 100 %.
+
+## Évaluation de géométrie : les solides (page 154)
+
+Dossier `evaluation-solides/` : sujet et corrigé séparés (4 pages A4 chacun), notée sur 20. Vocabulaire (sommet, arête, face, volume), nommer 6 solides, faces qui sont des polygones ou non, objets du quotidien, tableau faces / arêtes / sommets / forme des faces (cube, pavé droit, pyramide, tétra'aide), « Qui suis-je ? », tracer les arêtes cachées, patrons du cube (vérifiés par simulation du pliage dans `generer.py`).

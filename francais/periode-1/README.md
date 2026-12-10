@@ -20,3 +20,7 @@ Dossier `evaluation-orthographe/` : sujet et corrigé séparés (3 pages A4 chac
 ## Évaluation 2 d'orthographe : leçons O6 à O10
 
 Dossier `evaluation-orthographe-2/` : même structure que la première évaluation d'orthographe, avec d'autres mots, d'autres phrases et un autre texte à corriger (sujet et corrigé de 3 pages A4, sur 20).
+
+## Évaluation de vocabulaire : V2 · Les familles de mots
+
+Dossier `evaluation-familles-de-mots/` : sujet et corrigé séparés (3 pages A4 chacun), notée sur 20. La leçon à compléter, l'intrus, le radical, le mot simple, décomposer (préfixe / radical / suffixe), le sens des préfixes, former des contraires, former des mots avec un suffixe, trouver des mots de la même famille.
