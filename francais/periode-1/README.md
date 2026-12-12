@@ -24,3 +24,7 @@ Dossier `evaluation-orthographe-2/` : même structure que la première évaluati
 ## Évaluation de vocabulaire : V2 · Les familles de mots
 
 Dossier `evaluation-familles-de-mots/` : sujet et corrigé séparés (3 pages A4 chacun), notée sur 20. La leçon à compléter, l'intrus, le radical, le mot simple, décomposer (préfixe / radical / suffixe), le sens des préfixes, former des contraires, former des mots avec un suffixe, trouver des mots de la même famille.
+
+## Évaluation de grammaire : G3 les formes de phrases, G5 le groupe nominal, G6 les types de phrases
+
+Dossier `evaluation-phrases-gn/` : sujet et corrigé séparés (3 pages A4 chacun), notée sur 20. Types de phrases, poser une question de trois façons, donner un ordre, formes de phrases, transformer à la forme négative (avec les opposés de la carte mentale), encadrer les adverbes de négation, nom noyau et enrichissements du GN, enrichir et réduire un GN.
