@@ -28,3 +28,9 @@ Dossier `evaluation-familles-de-mots/` : sujet et corrigé séparés (3 pages A4
 ## Évaluation de grammaire : G3 les formes de phrases, G5 le groupe nominal, G6 les types de phrases
 
 Dossier `evaluation-phrases-gn/` : sujet et corrigé séparés (3 pages A4 chacun), notée sur 20. Types de phrases, poser une question de trois façons, donner un ordre, formes de phrases, transformer à la forme négative (avec les opposés de la carte mentale), encadrer les adverbes de négation, nom noyau et enrichissements du GN, enrichir et réduire un GN.
+
+## Évaluations 2 et « niveau difficile » de grammaire : G3, G5, G6
+
+- `evaluation-phrases-gn-2/` : niveau habituel, autres phrases (sujet et corrigé de 3 pages A4, sur 20).
+- `evaluation-phrases-gn-difficile/` : niveau plus difficile (sujet 4 pages, corrigé 3 pages, sur 20) : type ET forme de chaque phrase, inversion avec un nom sujet (joue-t-il), retrouver la question à partir de la réponse, un ordre de trois façons, négations difficiles (sujet « personne / rien », ni… ni, déjà → pas encore), corriger des négations orales, analyser un GN long, enrichir des GN dans un texte.
+- `commun.py` (dans chaque dossier) : les fonctions de mise en page partagées.
