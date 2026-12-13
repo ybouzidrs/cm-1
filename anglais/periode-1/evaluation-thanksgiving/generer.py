@@ -32,10 +32,10 @@ def doc(K):
     h.append(f'<h1>{"Corrigé et barème &nbsp;<span class=tag>ENSEIGNANT</span>" if K else "English test : Thanksgiving"}</h1>')
     h.append('<div style="margin-top:6px;font-size:10.5pt">Réponses attendues en <b class="ans">rouge</b>. Le barème est indiqué à droite de chaque titre (total : 20 points).</div>' if K else '<div class="ident"><span>Name :</span><span>Date :</span></div>')
     h.append('</div><div class="note"><small>Note</small><b>' + ('<em>20</em>' if K else '&nbsp;&nbsp;&nbsp;') + ' / 20</b></div></div>')
-    comps = [("Je connais le vocabulaire de la nourriture de Thanksgiving.", "1 · 5", "8"),
-             ("Je comprends un texte sur Thanksgiving (date, lieu, repas, traditions).", "2 · 4", "7"),
-             ("Je connais l’origine de Thanksgiving.", "3", "3"),
-             ("J’écris un menu en anglais.", "6", "2")]
+    comps = [("Je connais le vocabulaire de la nourriture de Thanksgiving.", "1 · 6", "8"),
+             ("Je comprends un texte sur Thanksgiving (date, lieu, repas, traditions).", "2 · 5", "7"),
+             ("Je connais l’origine de Thanksgiving et son sens (partage, gratitude).", "3 · 4", "3"),
+             ("J’écris un menu en anglais.", "7", "2")]
     if not K:
         h.append('<table class="comp"><tr><th style="text-align:left">Compétences évaluées</th><th>Exercices</th><th class="c">Acquis</th><th class="c">En cours</th><th class="c">Non acquis</th></tr>'
                  + "".join(f'<tr><td>{c}</td><td style="text-align:center">{e}</td><td class="c"></td><td class="c"></td><td class="c"></td></tr>' for c, e, _ in comps) + '</table>')
@@ -56,15 +56,24 @@ def doc(K):
           ("Que fait-on avec l’os porte-bonheur de la dinde ?", ["un vœu", "une soupe", "un collier"], 0)]
     h.append('<div class="qcm">' + "".join(f'<div><div class="q">{"abcdefgh"[i]}) {q}</div><div class="opts">' + "".join(f'<span>{box(K, j == k)} {o}</span>' for j, o in enumerate(op)) + '</div></div>' for i, (q, op, k) in enumerate(qs)) + '</div></section>')
 
-    h.append('<section class="ex"><h2><span class="n">3</span>L’histoire de Thanksgiving<span class="pts">… / 3</span></h2>')
-    h.append('<p class="consigne">Complète le texte avec les mots de la liste.' + pts(K, "0,5 point par mot") + '</p>')
+    h.append('<section class="ex"><h2><span class="n">3</span>L’histoire de Thanksgiving<span class="pts">… / 1,5</span></h2>')
+    h.append('<p class="consigne">Complète le texte avec les mots de la liste.' + pts(K, "0,25 point par mot") + '</p>')
     h.append('<div class="bank">1621 · Wampanoags · récolte · Pilgrims · 1620 · gratitude</div>')
     h.append('<p class="texte">En ' + B("1620", K, "s") + ', des voyageurs anglais appelés les ' + B("Pilgrims", K) + ' arrivent en Amérique à bord du Mayflower. L’hiver est très dur. Les ' + B("Wampanoags", K) +
              ', un peuple amérindien, les aident à cultiver la terre. En ' + B("1621", K, "s") + ', ils partagent un grand repas pour fêter leur première ' + B("récolte", K) +
              '. Aujourd’hui, Thanksgiving est une journée de partage, d’entraide et de ' + B("gratitude", K) + '.</p>')
     h.append('</section>')
 
-    h.append('<section class="ex"><h2><span class="n">4</span>True or false ?<span class="pts">… / 3</span></h2>')
+    h.append('<section class="ex"><h2><span class="n">4</span>Thanksgiving : le partage et la gratitude<span class="pts">… / 1,5</span></h2>')
+    h.append('<p class="consigne">Complète le texte avec les mots de la liste.' + pts(K, "0,25 point par mot") + '</p>')
+    h.append('<div class="bank">entraide · remercier · Wampanoags · Pilgrims · gratitude · Thanksgiving</div>')
+    h.append('<p class="texte">En 1620, des voyageurs anglais appelés ' + B("Pilgrims", K) + ' sont arrivés en Amérique. L’hiver a été difficile et ils manquaient de nourriture. Les ' + B("Wampanoags", K) +
+             ' (un peuple amérindien) les ont aidés à survivre et à cultiver la terre. En 1621, ils ont partagé un grand repas pour les ' + B("remercier", K) +
+             '. Cet événement est l’origine de ' + B("Thanksgiving", K) + ' qui est devenu une fête nationale. Aujourd’hui, Thanksgiving rappelle l’idée de partage, d’' + B("entraide", K) +
+             ' et de ' + B("gratitude", K) + '.</p>')
+    h.append('</section>')
+
+    h.append('<section class="ex"><h2><span class="n">5</span>True or false ?<span class="pts">… / 3</span></h2>')
     h.append('<p class="consigne">Coche vrai (true) ou faux (false).' + pts(K, "0,5 point par ligne") + '</p>')
     vf = [("Thanksgiving réunit les familles autour d’un bon repas.", True, ""), ("L’origine de Thanksgiving remonte à 1921.", False, "1621."),
           ("Les Wampanoags ont aidé les Pilgrims à survivre.", True, ""), ("Pendant Thanksgiving, les Américains regardent du football américain.", True, ""),
@@ -72,7 +81,7 @@ def doc(K):
     h.append('<table class="vf"><tr><th style="text-align:left">Affirmation</th><th class="c">True</th><th class="c">False</th></tr>' +
              "".join(f'<tr><td>{t}{f"<br><span class=bareme>{w}</span>" if (K and w) else ""}</td><td class="c">{box(K, v)}</td><td class="c">{box(K, not v)}</td></tr>' for t, v, w in vf) + '</table></section>')
 
-    h.append('<section class="ex"><h2><span class="n">5</span>English → français<span class="pts">… / 3</span></h2>')
+    h.append('<section class="ex"><h2><span class="n">6</span>English → français<span class="pts">… / 3</span></h2>')
     h.append('<p class="consigne">Relie chaque mot anglais à sa traduction.' + pts(K, "0,5 point par liaison juste") + '</p>')
     left = ["turkey", "mashed potatoes", "gravy", "stuffing", "green beans", "corn"]
     right = ["les haricots verts", "la sauce", "la dinde", "le maïs", "la purée de pommes de terre", "la farce"]
@@ -83,7 +92,7 @@ def doc(K):
         h.append('<div class="rel">' + "".join(f'<span><b>{left[i]}</b></span><span class="dot">•</span><span></span><span class="dot">•</span><span>{right[i]}</span>' for i in range(6)) + '</div>')
     h.append('</section>')
 
-    h.append('<section class="ex"><h2><span class="n">6</span>My Thanksgiving menu<span class="pts">… / 2</span></h2>')
+    h.append('<section class="ex"><h2><span class="n">7</span>My Thanksgiving menu<span class="pts">… / 2</span></h2>')
     h.append('<p class="consigne">Écris ton menu de Thanksgiving en anglais. Utilise les mots de l’exercice 1.' + pts(K, "0,5 point par ligne juste ; 0,5 point pour l’orthographe") + '</p>')
     rows = [("Main dish (plat principal) :", "turkey and gravy"), ("Side dish (accompagnement) :", "mashed potatoes / green beans"), ("Dessert :", "pumpkin pie / apple pie")]
     h.append("".join(f'<div class="field">{a}{B(b, K)}</div>' for a, b in rows))

@@ -18,4 +18,4 @@ Dossier `feelings/` : deux exercices sur deux pages, avec les smileys de la leç
 
 ## Évaluation : Thanksgiving
 
-Dossier `evaluation-thanksgiving/` : sujet et corrigé séparés (3 pages A4 chacun), notée sur 20. Vocabulaire de la nourriture avec les 10 photos du cahier (découpées dans `images/`), compréhension du texte, l'histoire (Pilgrims, Wampanoags, 1620, 1621), vrai ou faux, relier anglais → français, écrire son menu en anglais.
+Dossier `evaluation-thanksgiving/` : sujet (4 pages A4) et corrigé (3 pages A4) séparés, notée sur 20. Vocabulaire de la nourriture avec les 10 photos du cahier (découpées dans `images/`), compréhension du texte, l'histoire (Pilgrims, Wampanoags, 1620, 1621), le texte à trous de la fiche du cahier (entraide, remercier, Wampanoags, Pilgrims, gratitude, Thanksgiving), vrai ou faux, relier anglais → français, écrire son menu en anglais.
