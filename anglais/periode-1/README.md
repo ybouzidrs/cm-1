@@ -15,3 +15,7 @@ Dossier `feelings/` : deux exercices sur deux pages, avec les smileys de la leç
 - `feelings-exercices.pdf` : page 1, écrire le sentiment sous chaque smiley (« I am … ») ; page 2, dessiner le smiley qui correspond à chaque mot (ordre mélangé)
 - `feelings-corrige.pdf` : le corrigé, séparé
 - `smileys/` : les 15 smileys découpés dans la photo de la leçon ; `generer.py` produit les deux documents
+
+## Évaluation : Thanksgiving
+
+Dossier `evaluation-thanksgiving/` : sujet et corrigé séparés (3 pages A4 chacun), notée sur 20. Vocabulaire de la nourriture avec les 10 photos du cahier (découpées dans `images/`), compréhension du texte, l'histoire (Pilgrims, Wampanoags, 1620, 1621), vrai ou faux, relier anglais → français, écrire son menu en anglais.
