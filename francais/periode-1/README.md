@@ -38,3 +38,7 @@ Dossier `evaluation-phrases-gn/` : sujet et corrigé séparés (3 pages A4 chacu
 ## Évaluation de conjugaison : C3 · L'imparfait
 
 Dossier `evaluation-imparfait/` : sujet et corrigé séparés (3 pages A4 chacun), notée sur 20. La leçon à compléter, trouver le radical avec « nous » au présent, les terminaisons, les 3 groupes (jouer, grandir, partir), les verbes irréguliers du cahier plus savoir et mettre, les verbes en -cer, -ger, -yer et -ier, un texte « Autrefois… », et transformer des phrases au passé.
+
+## Évaluation de conjugaison (niveau difficile) : l'imparfait
+
+Dossier `evaluation-imparfait-difficile/` : sujet et corrigé séparés (3 pages A4 chacun), notée sur 20. Retrouver l'infinitif (peignions, buvaient…), radicaux difficiles (boire, écrire, lire, peindre, connaître, croire), conjuguer placer / ranger / payer / remercier, présent ou imparfait (crions / criions…), chasse aux erreurs, irréguliers (partir, savoir, mettre, devoir, sortir, rire…), récrire un texte à l'imparfait, écrire un texte « Quand j'étais petit(e)… ».
