@@ -34,3 +34,7 @@ Dossier `evaluation-phrases-gn/` : sujet et corrigé séparés (3 pages A4 chacu
 - `evaluation-phrases-gn-2/` : niveau habituel, autres phrases (sujet et corrigé de 3 pages A4, sur 20).
 - `evaluation-phrases-gn-difficile/` : niveau plus difficile (sujet 4 pages, corrigé 3 pages, sur 20) : type ET forme de chaque phrase, inversion avec un nom sujet (joue-t-il), retrouver la question à partir de la réponse, un ordre de trois façons, négations difficiles (sujet « personne / rien », ni… ni, déjà → pas encore), corriger des négations orales, analyser un GN long, enrichir des GN dans un texte.
 - `commun.py` (dans chaque dossier) : les fonctions de mise en page partagées.
+
+## Évaluation de conjugaison : C3 · L'imparfait
+
+Dossier `evaluation-imparfait/` : sujet et corrigé séparés (3 pages A4 chacun), notée sur 20. La leçon à compléter, trouver le radical avec « nous » au présent, les terminaisons, les 3 groupes (jouer, grandir, partir), les verbes irréguliers du cahier plus savoir et mettre, les verbes en -cer, -ger, -yer et -ier, un texte « Autrefois… », et transformer des phrases au passé.
