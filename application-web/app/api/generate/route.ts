@@ -1,9 +1,10 @@
 import Anthropic from "@anthropic-ai/sdk";
 import { buildMeta, type Choice } from "@/lib/catalog";
-import { FORMAT, costUsd, niveauTxt, rules } from "@/lib/prompt";
+import { FORMAT, niveauTxt, rules } from "@/lib/prompt";
+import { chooseModel, costUsd, type Kind } from "@/lib/models";
 import { GenError, generateEval } from "@/lib/claude";
 import { isAllowed, supabaseServer } from "@/lib/supabase/server";
-import type { Evaluation, Meta, Niveau } from "@/lib/types";
+import type { Meta, Niveau, Qualite } from "@/lib/types";
 
 export const maxDuration = 300;
 export const runtime = "nodejs";
@@ -13,7 +14,7 @@ const client = new Anthropic();
 
 type Body =
   | { mode: "new"; choice: Choice; titre?: string; consignes?: string; images?: { media_type: string; data: string }[] }
-  | { mode: "rework"; id: string; instr: string; niveau?: Niveau | null; asNew?: boolean };
+  | { mode: "rework"; id: string; instr: string; niveau?: Niveau | null; asNew?: boolean; qualite?: Qualite | null };
 
 const fail = (msg: string, status = 400) => Response.json({ error: msg }, { status });
 
@@ -41,6 +42,7 @@ export async function POST(req: Request) {
   let meta: Meta;
   let userContent: Anthropic.Beta.BetaContentBlockParam[];
   let targetId: string | null = null;
+  let kind: Kind = "new";
 
   if (body.mode === "new") {
     const imgs = body.images ?? [];
@@ -70,6 +72,8 @@ export async function POST(req: Request) {
     const { data: row } = await supabase.from("evaluations").select("id, meta, data").eq("id", body.id).single();
     if (!row) return fail("évaluation introuvable", 404);
     meta = { ...(row.meta as Meta), ...(body.niveau ? { niveau: body.niveau } : {}) };
+    if (body.qualite === "auto" || body.qualite === "standard" || body.qualite === "superieure") meta.qualite = body.qualite;
+    kind = body.asNew ? "variant" : "modif";
     const instr = String(body.instr ?? "").slice(0, 1000);
     if (!body.asNew) targetId = row.id;
     userContent = [{
@@ -88,7 +92,10 @@ ${FORMAT}`,
     async start(ctl) {
       const send = (o: object) => ctl.enqueue(enc.encode(JSON.stringify(o) + "\n"));
       try {
-        const { ev, model, input, output } = await generateEval(client, userContent, (n) => send({ t: "progress", n }));
+        const pick = chooseModel(meta, kind, meta.qualite ?? "auto");
+        send({ t: "model", model: pick.model });
+        const { ev, model, input, output } = await generateEval(client, userContent, (n) => send({ t: "progress", n }), pick);
+        meta.modele = model;
         const row = { titre: ev.titre || "Évaluation", matiere: ev.matiere || meta.subj, meta, data: ev, updated_at: new Date().toISOString() };
         const saved = targetId
           ? await supabase.from("evaluations").update(row).eq("id", targetId).select("id, titre, matiere, meta, data, created_at").single()
@@ -98,7 +105,7 @@ ${FORMAT}`,
         await supabase.from("generations").insert({
           user_id: user.id,
           evaluation_id: saved.data.id,
-          kind: body.mode,
+          kind,
           model,
           input_tokens: input,
           output_tokens: output,

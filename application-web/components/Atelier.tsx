@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import { CLASSES, DEF_CLS, SECTIONS, SUBJ, t, type Choice } from "@/lib/catalog";
 import { dirOf, langOf, sheetHtml, total } from "@/lib/sheet";
 import { supabaseBrowser } from "@/lib/supabase/client";
-import type { EvalRow, Lang, Niveau, Sys, Ui } from "@/lib/types";
+import type { EvalRow, Lang, Niveau, Qualite, Sys, Ui } from "@/lib/types";
 
 interface Photo { blob: Blob; url: string }
 
@@ -24,12 +24,13 @@ const toB64 = (b: Blob) =>
   });
 
 type Status = { text: string; err?: boolean } | null;
+const modelName = (m?: string) => (!m ? "" : m.includes("sonnet") ? "Sonnet" : m.includes("opus") ? "Opus" : m);
 
 export default function Atelier({ ui, initial }: { ui: Ui; initial: EvalRow[] }) {
   const T = (k: string, n?: string | number) => t(ui, k, n);
   const [rows, setRows] = useState<EvalRow[]>(initial);
   const [photos, setPhotos] = useState<Photo[]>([]);
-  const [choice, setChoice] = useState<Choice>({ sys: "tn", cls: DEF_CLS.tn, sec: 0, mat: 0, lng: "auto", niveau: "habituel" });
+  const [choice, setChoice] = useState<Choice>({ sys: "tn", cls: DEF_CLS.tn, sec: 0, mat: 0, lng: "auto", niveau: "habituel", qualite: "auto" });
   const [titre, setTitre] = useState("");
   const [cons, setCons] = useState("");
   const [busy, setBusy] = useState(false);
@@ -52,7 +53,7 @@ export default function Atelier({ ui, initial }: { ui: Ui; initial: EvalRow[] })
   const upd = (p: Partial<Choice>) =>
     setChoice((c) => {
       const n = { ...c, ...p };
-      try { localStorage.setItem("atelier-choice", JSON.stringify({ sys: n.sys, cls: n.cls, sec: n.sec, mat: n.mat, lng: n.lng })); } catch {}
+      try { localStorage.setItem("atelier-choice", JSON.stringify({ sys: n.sys, cls: n.cls, sec: n.sec, mat: n.mat, lng: n.lng, qualite: n.qualite })); } catch {}
       return n;
     });
 
@@ -98,7 +99,8 @@ export default function Atelier({ ui, initial }: { ui: Ui; initial: EvalRow[] })
         buf = buf.slice(i + 1);
         if (!line) continue;
         const m = JSON.parse(line);
-        if (m.t === "progress") set({ text: T("writing", m.n) });
+        if (m.t === "model") set({ text: `${startText} (${modelName(m.model)})` });
+        else if (m.t === "progress") set({ text: T("writing", m.n) });
         else if (m.t === "error") { set({ text: m.msg || T("err"), err: true }); return null; }
         else if (m.t === "done") return m.row as EvalRow;
       }
@@ -219,12 +221,21 @@ export default function Atelier({ ui, initial }: { ui: Ui; initial: EvalRow[] })
             </select>
           </div>
           <div>
+            <label htmlFor="qual">{T("qual")}</label>
+            <select id="qual" value={choice.qualite} onChange={(e) => upd({ qualite: e.target.value as Qualite })} aria-describedby="qhelp">
+              <option value="auto">{T("qAuto")}</option>
+              <option value="standard">{T("qStd")}</option>
+              <option value="superieure">{T("qSup")}</option>
+            </select>
+          </div>
+          <div>
             <label htmlFor="niv">{T("niv")}</label>
             <select id="niv" value={choice.niveau} onChange={(e) => upd({ niveau: e.target.value as Niveau })}>
               {(["habituel", "facile", "difficile"] as const).map((n) => <option key={n} value={n}>{T(n)}</option>)}
             </select>
           </div>
         </div>
+        <p className="note" id="qhelp">{T("qHelp")}</p>
         <label htmlFor="tit">{T("tit")}</label>
         <input id="tit" type="text" dir="auto" placeholder={T("titPh")} value={titre} onChange={(e) => setTitre(e.target.value)} />
         <label htmlFor="cons">{T("cons")}</label>
@@ -245,6 +256,7 @@ export default function Atelier({ ui, initial }: { ui: Ui; initial: EvalRow[] })
                   <span className="tag" dir="auto">{r.matiere}</span>
                   <span className="tag">{ui === "ar" ? r.meta?.clsAr || r.meta?.cls : r.meta?.cls}</span>
                   <span className="tag">{T(r.meta?.niveau || "habituel")}</span>
+                  {r.meta?.modele && <span className="tag">{modelName(r.meta.modele)}</span>}
                   {new Date(r.created_at).toLocaleDateString(ui === "ar" ? "ar-TN" : "fr-FR")}
                 </small>
               </div>

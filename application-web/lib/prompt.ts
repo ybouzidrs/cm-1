@@ -93,12 +93,3 @@ export function niveauTxt(n: Niveau) {
       ? "DIFFICULTÉ : plus difficile que d’habitude (pièges, transformations, justifications, production écrite ou problème plus complexe)."
       : "DIFFICULTÉ : habituelle.";
 }
-
-// Approximate USD price per million tokens, used for the cost log.
-const PRICES: Record<string, [number, number]> = {
-  "claude-opus-5-6": [4, 20], "claude-opus-5-5": [4, 20], "claude-opus-5": [5, 25], "claude-opus-4-8": [5, 25],
-};
-export function costUsd(model: string, input: number, output: number) {
-  const [pi, po] = PRICES[model] ?? [5, 25];
-  return (input * pi + output * po) / 1e6;
-}

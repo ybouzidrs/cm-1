@@ -2,6 +2,8 @@ export type Lang = "fr" | "ar" | "en";
 export type Ui = "fr" | "ar";
 export type Niveau = "habituel" | "facile" | "difficile";
 export type Sys = "tn" | "fr";
+/** Teacher's quality choice: auto (by level), standard (Sonnet) or superieure (Opus). */
+export type Qualite = "auto" | "standard" | "superieure";
 
 export interface Item {
   enonce: string;
@@ -42,6 +44,9 @@ export interface Meta {
   subjAr: string;
   lang: Lang;
   niveau: Niveau;
+  qualite?: Qualite;
+  /** Model that wrote the current version. */
+  modele?: string;
 }
 export interface EvalRow {
   id: string;

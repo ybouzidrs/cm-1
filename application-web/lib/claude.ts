@@ -1,9 +1,8 @@
 import "server-only";
 import Anthropic from "@anthropic-ai/sdk";
 import { EVAL_SCHEMA } from "./prompt";
+import type { Effort } from "./models";
 import type { Evaluation } from "./types";
-
-export const MODEL = "claude-opus-5-6";
 
 export class GenError extends Error {
   constructor(public code: string, message: string) { super(message); }
@@ -11,19 +10,21 @@ export class GenError extends Error {
 
 export interface GenResult { ev: Evaluation; model: string; input: number; output: number }
 
-// One Claude call: structured JSON output, adaptive thinking, server-side refusal fallback.
+// One Claude call (Opus or Sonnet): structured JSON output, adaptive thinking,
+// server-side refusal fallback ("default" lets the API pick the right fallback for each model).
 export async function generateEval(
   client: Anthropic,
   content: Anthropic.Beta.BetaContentBlockParam[],
   onProgress: (chars: number) => void,
+  opts: { model: string; effort: Effort },
 ): Promise<GenResult> {
   const s = client.beta.messages.stream({
-    model: MODEL,
+    model: opts.model,
     max_tokens: 32000,
     betas: ["server-side-fallback-2026-07-01"],
     fallbacks: "default",
     thinking: { type: "adaptive" },
-    output_config: { effort: "high", format: { type: "json_schema", schema: EVAL_SCHEMA } },
+    output_config: { effort: opts.effort, format: { type: "json_schema", schema: EVAL_SCHEMA } },
     messages: [{ role: "user", content }],
   });
   let n = 0, last = 0;

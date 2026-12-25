@@ -1,6 +1,6 @@
 # Atelier d'évaluations : application web (phase 1)
 
-Les enseignants se connectent avec leur adresse e-mail et déposent les photos d'une leçon. Claude (Opus 5.6) prépare une évaluation sur 20 avec son corrigé, que l'on peut imprimer ou enregistrer en PDF. L'application gère la Tunisie (de la 1re année de base au baccalauréat) et la France, avec une interface en français ou en arabe. Les évaluations peuvent être rédigées en français, en arabe ou en anglais.
+Les enseignants se connectent avec leur adresse e-mail et déposent les photos d'une leçon. Claude (Sonnet 5.6 ou Opus 5.6, selon la classe) prépare une évaluation sur 20 avec son corrigé, que l'on peut imprimer ou enregistrer en PDF. L'application gère la Tunisie (de la 1re année de base au baccalauréat) et la France, avec une interface en français ou en arabe. Les évaluations peuvent être rédigées en français, en arabe ou en anglais.
 
 Le plan complet est dans [PLAN.md](PLAN.md).
 
@@ -9,6 +9,7 @@ Le plan complet est dans [PLAN.md](PLAN.md).
 - **Connexion sans mot de passe** : on reçoit par e-mail un lien et un code à 6 chiffres. Le code fonctionne même si l'e-mail est ouvert sur un autre appareil.
 - **Accès sur liste** : seules les adresses inscrites dans `ALLOWED_EMAILS` peuvent créer des évaluations.
 - **Création d'une évaluation** à partir de photos (8 au maximum). On choisit le pays, la classe, la section, la matière, la langue et la difficulté.
+- **Deux modèles pour maîtriser les coûts** : voir « Choix du modèle » ci-dessous.
 - **Variantes** (plus facile, plus difficile, autre version) et modification demandée en une phrase.
 - **Historique personnel**, conservé dans Supabase et protégé ligne par ligne : chacun ne voit que ses propres évaluations.
 - **Impression et PDF** : une page d'impression propre pour le sujet et une pour le corrigé, avec « Enregistrer au format PDF » dans la fenêtre d'impression.
@@ -58,6 +59,8 @@ Compte environ 30 minutes. Garde les clés pour toi : ne les colle jamais dans u
    | `ANTHROPIC_API_KEY` | la clé Anthropic |
    | `ALLOWED_EMAILS` | ton e-mail, puis ceux de la famille, séparés par des virgules |
    | `MAX_GENERATIONS_PER_HOUR` | `15` |
+   | `MODELE_PAR_DEFAUT` | `auto` (facultatif) |
+   | `EFFORT_OPUS` / `EFFORT_SONNET` | `high` (facultatif) |
 
 4. Clique sur **Deploy**. Vercel te donne une adresse du type `https://atelier-evaluations.vercel.app`.
 5. Retourne dans Supabase, **Authentication > URL Configuration**, et mets cette adresse dans **Site URL**.
@@ -65,6 +68,27 @@ Compte environ 30 minutes. Garde les clés pour toi : ne les colle jamais dans u
 ### 4. Premier essai
 
 Ouvre l'adresse Vercel, connecte-toi avec ton e-mail et crée une évaluation avec une ou deux photos. Pour ajouter quelqu'un, modifie `ALLOWED_EMAILS` dans Vercel, puis clique sur **Redeploy**.
+
+## Choix du modèle
+
+Sonnet 5.6 coûte environ deux fois moins cher qu'Opus 5.6. L'application choisit le modèle à chaque génération :
+
+| Situation | Modèle |
+|---|---|
+| Création ou variante, primaire (1re à 6e année de base, CP à CM2) | Sonnet |
+| Création ou variante, collège, lycée, baccalauréat | Opus |
+| Modification demandée en une phrase (« remplace l'exercice 3 ») | Sonnet |
+| L'enseignant a choisi « Qualité : Standard » | Sonnet |
+| L'enseignant a choisi « Qualité : Supérieure » | Opus |
+
+- **Choix de l'enseignant** : il est enregistré avec l'évaluation et réutilisé pour ses variantes.
+- **Affichage** : le modèle qui a rédigé chaque évaluation apparaît dans l'historique, et le journal `generations` note le coût de chaque génération.
+- **Réglages dans Vercel** (sans toucher au code) :
+  - `MODELE_PAR_DEFAUT=opus` ou `sonnet` impose un seul modèle partout, quel que soit le choix de l'enseignant. C'est pratique pour comparer.
+  - `EFFORT_OPUS` et `EFFORT_SONNET` (`low`, `medium` ou `high`) règlent la profondeur de réflexion de chaque modèle. Un cran plus bas coûte moins cher.
+- **Refus exceptionnel** : avec chacun des deux modèles, l'API bascule alors automatiquement vers le modèle de secours qui convient.
+
+**Coût estimé d'une évaluation** : environ 0,08 à 0,15 $ avec Sonnet, et 0,15 à 0,30 $ avec Opus.
 
 ## Pour les développeurs
 
@@ -79,7 +103,8 @@ npm run typecheck
 | Fichier | Rôle |
 |---|---|
 | `app/api/generate/route.ts` | Contrôle de l'accès et des limites, construction de la demande, envoi progressif (NDJSON), enregistrement |
-| `lib/claude.ts` | L'appel à Claude : `claude-opus-5-6`, sortie JSON imposée par un schéma, réflexion adaptative, modèle de secours côté serveur (`fallbacks: "default"`) |
+| `lib/models.ts` | Le choix du modèle (Sonnet ou Opus), les réglages et les prix utilisés pour le journal des coûts |
+| `lib/claude.ts` | L'appel à Claude (le modèle choisi) : sortie JSON imposée par un schéma, réflexion adaptative, modèle de secours côté serveur (`fallbacks: "default"`) |
 | `lib/prompt.ts` | Les consignes données à Claude (programmes tunisien et français, langue, difficulté) et le schéma JSON |
 | `lib/catalog.ts` | Les classes, sections, matières et textes de l'interface (français et arabe) |
 | `lib/sheet.ts` | La mise en page de la feuille (sujet et corrigé), partagée entre l'atelier et la page d'impression |

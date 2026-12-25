@@ -1,4 +1,4 @@
-import type { Lang, Meta, Niveau, Sys, Ui } from "./types";
+import type { Lang, Meta, Niveau, Qualite, Sys, Ui } from "./types";
 
 const ORD = ["الأولى", "الثانية", "الثالثة", "الرابعة", "الخامسة", "السادسة", "السابعة", "الثامنة", "التاسعة"];
 
@@ -54,7 +54,7 @@ export const SUBJ: Record<Sys, [string, string, "fr" | "ar" | "en" | "sci"][]> =
   ],
 };
 
-export interface Choice { sys: Sys; cls: number; sec: number; mat: number; lng: "auto" | Lang; niveau: Niveau }
+export interface Choice { sys: Sys; cls: number; sec: number; mat: number; lng: "auto" | Lang; niveau: Niveau; qualite: Qualite }
 
 export function buildMeta(c: Choice): Meta {
   const cl = CLASSES[c.sys][c.cls] ?? CLASSES[c.sys][0];
@@ -66,6 +66,7 @@ export function buildMeta(c: Choice): Meta {
     sys: c.sys, cls: cl.fr, clsAr: cl.ar, age: cl.age, st: cl.st,
     sec: cl.sec ? (SECTIONS[c.sec] ?? SECTIONS[0])[0] : "",
     subj: s[0], subjAr: s[1], lang, niveau: c.niveau,
+    qualite: c.qualite === "standard" || c.qualite === "superieure" ? c.qualite : "auto",
   };
 }
 
@@ -94,6 +95,8 @@ export const UI: Record<Ui, Record<string, string>> = {
     code: "Code reçu par e-mail", verify: "Se connecter", badCode: "Code incorrect ou expiré.", other: "Utiliser une autre adresse",
     loginIntro: "Entre ton adresse e-mail : tu recevras un lien et un code pour te connecter, sans mot de passe.",
     sendErr: "L'e-mail n'a pas pu être envoyé. Réessaie dans une minute.", print: "Imprimer / enregistrer en PDF",
+    qual: "Qualité", qAuto: "Automatique (selon la classe)", qStd: "Standard (Sonnet, plus économique)", qSup: "Supérieure (Opus)",
+    qHelp: "Automatique : Sonnet au primaire, Opus à partir du collège. Les petites modifications utilisent Sonnet.",
     printHint: "Dans la fenêtre d'impression, choisis « Enregistrer au format PDF » pour obtenir le fichier.", back: "Retour à l'atelier",
   },
   ar: {
@@ -119,6 +122,8 @@ export const UI: Record<Ui, Record<string, string>> = {
     code: "الرمز المستلم بالبريد", verify: "دخول", badCode: "الرمز غير صحيح أو منتهي الصلاحية.", other: "استعمال بريد آخر",
     loginIntro: "أدخل بريدك الإلكتروني: ستصلك رسالة فيها رابط ورمز للدخول، دون كلمة سرّ.",
     sendErr: "تعذّر إرسال الرسالة. أعد المحاولة بعد دقيقة.", print: "طباعة / حفظ بصيغة PDF",
+    qual: "الجودة", qAuto: "تلقائي (حسب المستوى)", qStd: "عادية (Sonnet، أقلّ كلفة)", qSup: "عالية (Opus)",
+    qHelp: "تلقائي: نموذج \u2068Sonnet\u2069 في الابتدائي، ونموذج \u2068Opus\u2069 بداية من الإعدادي. التعديلات الصغيرة تستعمل نموذج \u2068Sonnet\u2069.",
     printHint: "في نافذة الطباعة، اختر «حفظ بصيغة PDF» للحصول على الملف.", back: "العودة إلى الورشة",
   },
 };
