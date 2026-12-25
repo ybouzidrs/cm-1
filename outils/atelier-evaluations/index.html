@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Atelier d'évaluations</title>
+<meta name="claude:search" content="Atelier pour enseignant de CM1 : on dépose les photos d'une leçon, on choisit la matière et le niveau, et Claude prépare une évaluation imprimable notée sur 20 avec son corrigé séparé. Les évaluations sont gardées dans un historique et peuvent être modifiées ou déclinées en version plus facile ou plus difficile. Ressemble à une feuille de cahier avec une marge rouge.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Lilita+One&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4f6fb,#151a24);--card:light-dark(#fff,#1e2532);--ink:light-dark(#1d2433,#e9edf5);--mut:light-dark(#5b6476,#a3acbd);--line:light-dark(#d5dcea,#334055);--red:light-dark(#d23a3a,#ff6b6b);--blue:light-dark(#2a4fb0,#8fb0ff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Andika,Verdana,sans-serif;overflow-x:clip}
+header{background:var(--blue);color:#fff;padding:22px max(16px,calc((100% - 1200px)/2))}
+header h1{font:400 clamp(30px,5vw,46px)/1.05 "Lilita One",sans-serif;margin:0}
+header p{margin:6px 0 0;opacity:.9}
+main{max-width:1240px;margin:0 auto;padding:20px 16px 40px;display:grid;gap:20px;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}
+@media(max-width:860px){main{grid-template-columns:1fr}}
+section.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;border-left:6px solid var(--red)}
+h2{font:400 24px/1.1 "Lilita One",sans-serif;margin:0 0 12px}
+label{display:block;font-weight:700;margin:12px 0 4px}
+input,select,textarea,button{font:inherit;font-size:16px}
+input[type=text],select,textarea{width:100%;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+textarea{min-height:80px;resize:vertical}
+.row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+@media(max-width:560px){.row{grid-template-columns:1fr}}
+#drop{border:2.5px dashed var(--line);border-radius:12px;padding:22px;text-align:center;cursor:pointer;color:var(--mut)}
+#drop.over{border-color:var(--blue);color:var(--blue)}
+#drop b{color:var(--ink);font-size:18px}
+#thumbs{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+#thumbs figure{margin:0;position:relative;width:86px;height:110px;border-radius:8px;overflow:hidden;border:1px solid var(--line)}
+#thumbs img{width:100%;height:100%;object-fit:cover}
+#thumbs button{position:absolute;top:3px;right:3px;width:28px;height:28px;border-radius:50%;border:0;background:#000a;color:#fff;cursor:pointer}
+button.main{margin-top:16px;width:100%;min-height:52px;border:0;border-radius:12px;background:var(--red);color:#fff;font:400 22px "Lilita One",sans-serif;cursor:pointer}
+button.main:disabled{opacity:.5;cursor:wait}
+button.sec{min-height:44px;padding:0 14px;border:1.5px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);cursor:pointer;font-weight:700}
+button.sec:hover{border-color:var(--blue)}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.status{margin-top:10px;color:var(--mut);min-height:1.5em}
+.status.err{color:var(--red);font-weight:700}
+#hist ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+#hist li{display:flex;gap:8px;align-items:center;border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+#hist li div{flex:1}
+#hist li small{display:block;color:var(--mut)}
+#hist .tag{display:inline-block;font-size:13px;padding:0 8px;border-radius:99px;background:var(--bg);border:1px solid var(--line);margin-right:4px}
+.empty{color:var(--mut)}
+#view{grid-column:1/-1}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
+.tabs{display:flex;border:1.5px solid var(--line);border-radius:10px;overflow:hidden;margin-right:auto}
+.tabs button{min-height:44px;padding:0 16px;border:0;background:var(--card);color:var(--ink);font-weight:700;cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--blue);color:#fff}
+.modif{display:flex;gap:8px;margin:12px 0}
+.modif input{flex:1}
+.wrap{overflow-x:auto;background:light-dark(#e6e9f0,#0f131b);border-radius:12px;padding:16px}
+.note{font-size:14px;color:var(--mut)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<style id="sheetcss">
+.paper{background:#fff;color:#111;max-width:210mm;margin:0 auto;padding:12mm 13mm;box-shadow:0 2px 10px #0003;font:11.5pt/1.45 Andika,Verdana,sans-serif}
+.paper *{box-sizing:border-box}
+.paper .hd{display:grid;grid-template-columns:1fr auto;gap:14px;border:2px solid #111;border-radius:10px;padding:10px 14px}
+.paper .th{font-size:10pt;color:#444;text-transform:uppercase;letter-spacing:.08em;font-weight:700}
+.paper h1{font:400 20pt/1.1 "Lilita One",sans-serif;margin:2px 0 0}
+.paper .tag{background:#c0392b;color:#fff;font:400 11pt "Lilita One",sans-serif;padding:1px 8px;border-radius:5px;vertical-align:middle}
+.paper .id{display:flex;gap:18px;margin-top:8px}.paper .id span{flex:1;border-bottom:1.5px dotted #333}
+.paper .nt{border:2px solid #111;border-radius:10px;width:92px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.paper .nt small{font-size:9pt;text-transform:uppercase}.paper .nt b{font:400 20pt "Lilita One",sans-serif}.paper .nt em{font-style:normal;color:#c0392b}
+.paper table{width:100%;border-collapse:collapse;margin:10px 0 4px;font-size:10pt}
+.paper td,.paper th{border:1.2px solid #555;padding:4px 6px}.paper th{background:#eee}
+.paper td.c{width:62px;text-align:center}
+.paper .ex{break-inside:avoid;margin-top:14px}
+.paper h2{font:400 13.5pt "Lilita One",sans-serif;margin:0 0 6px;display:flex;gap:10px;align-items:baseline;border-bottom:2px solid #111;padding-bottom:3px}
+.paper h2 .n{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:#111;color:#fff;font-size:12pt;flex:none}
+.paper h2 .p{margin-left:auto;font:700 10pt Andika,sans-serif;border:1.2px solid #111;border-radius:6px;padding:0 6px;white-space:nowrap}
+.paper .cs{font-weight:700;margin:0 0 6px}
+.paper .bk{border:1.5px dashed #555;border-radius:8px;padding:4px 10px;margin:4px 0 8px;font-weight:700;text-align:center}
+.paper .it{margin:6px 0}.paper .q{line-height:2}
+.paper .bl{display:inline-block;min-width:110px;border-bottom:1.5px dotted #222;height:1.2em;vertical-align:baseline}
+.paper .bl.a{min-width:0;height:auto;border-bottom:1.5px solid #c0392b;color:#c0392b;font-weight:700;padding:0 4px}
+.paper .ch{display:flex;flex-wrap:wrap;gap:4px 20px;margin:0 0 4px 22px}
+.paper .bx{display:inline-block;width:14px;height:14px;border:1.5px solid #111;border-radius:3px;vertical-align:-2px;margin-right:5px}
+.paper .bx.x{background:#c0392b;border-color:#c0392b}
+.paper .ln{border-bottom:1.5px dotted #222;height:26px}
+.paper .ans{color:#c0392b;font-weight:700;border-left:3px solid #c0392b;padding:2px 10px;margin:4px 0 8px;white-space:pre-wrap}
+.paper .pt,.paper .rq{font-size:9.5pt;color:#555;font-weight:400}
+.paper .ft{margin-top:14px;text-align:center;font-size:9pt;color:#666}
+</style>
+</head>
+<body>
+<header>
+  <h1>Atelier d'évaluations</h1>
+  <p>Dépose les photos d'une leçon : Claude prépare l'évaluation sur 20 et son corrigé, prêts à imprimer.</p>
+</header>
+<main>
+  <section class="card" id="new">
+    <h2>Nouvelle évaluation</h2>
+    <div id="drop" tabindex="0" role="button" aria-label="Ajouter des photos de la leçon">
+      <b>Ajoute les photos de la leçon</b><br>Clique ici ou glisse les photos (cahier, manuel, fiches)
+    </div>
+    <input id="files" type="file" accept="image/*" multiple hidden>
+    <div id="thumbs"></div>
+    <div class="row">
+      <div><label for="mat">Matière</label>
+        <select id="mat"><option>Français</option><option>Mathématiques</option><option>Sciences</option><option>Histoire</option><option>Géographie</option><option>Anglais</option><option>Autre</option></select></div>
+      <div><label for="niv">Niveau</label>
+        <select id="niv"><option value="habituel">Habituel</option><option value="facile">Plus facile</option><option value="difficile">Plus difficile</option></select></div>
+      <div><label for="cls">Classe</label>
+        <select id="cls"><option>CM1</option><option>CE2</option><option>CM2</option></select></div>
+    </div>
+    <label for="tit">Titre de la leçon (facultatif)</label>
+    <input id="tit" type="text" placeholder="Exemple : L'imparfait, pages 34 à 43…">
+    <label for="cons">Consignes particulières (facultatif)</label>
+    <textarea id="cons" placeholder="Exemple : fais un focus sur l'exercice 23 page 43, ajoute le verbe partir, garde les smileys…"></textarea>
+    <button class="main" id="go">Préparer l'évaluation</button>
+    <p class="status" id="status" aria-live="polite"></p>
+  </section>
+
+  <section class="card" id="hist">
+    <h2>Mes évaluations</h2>
+    <ul id="list"></ul>
+    <p class="empty" id="empty">Aucune évaluation pour l'instant. La première apparaîtra ici.</p>
+    <p class="note">Les photos ne sont pas conservées, seulement les évaluations. Cet historique n'est visible que par toi.</p>
+  </section>
+
+  <section class="card" id="view" hidden>
+    <div class="bar">
+      <div class="tabs"><button id="tS" aria-pressed="true">Sujet</button><button id="tC" aria-pressed="false">Corrigé</button></div>
+      <button class="sec" id="dS">Télécharger le sujet</button>
+      <button class="sec" id="dC">Télécharger le corrigé</button>
+    </div>
+    <div class="bar">
+      <button class="sec" id="vE">Variante plus facile</button>
+      <button class="sec" id="vA">Autre version</button>
+      <button class="sec" id="vD">Variante plus difficile</button>
+      <button class="sec" id="del">Supprimer</button>
+    </div>
+    <div class="modif">
+      <input id="mod" type="text" placeholder="Demander une modification : « remplace l'exercice 3 », « garde un barème sur 20 »…">
+      <button class="sec" id="modGo">Modifier</button>
+    </div>
+    <p class="status" id="vstatus" aria-live="polite"></p>
+    <p class="note" id="dlnote" hidden>Le téléchargement n'est pas disponible ici : ouvre l'atelier sur claude.ai pour télécharger les fichiers.</p>
+    <div class="wrap"><div class="paper" id="sheet"></div></div>
+    <p class="note">Le fichier téléchargé s'ouvre dans ton navigateur : clique sur « Imprimer » (ou Ctrl + P) pour l'imprimer ou l'enregistrer en PDF.</p>
+  </section>
+</main>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=n=>String(Math.round((+n||0)*100)/100).replace('.',',');
+const L='abcdefghijklmnopqrstuvwxyz';
+let sample=null,db=null,dl=null,uid=null,photos=[],cur=null,curId=null,mode='sujet',busy=false,list=[];
+
+/* ---------- photos ---------- */
+async function shrink(file){
+  const bmp=await createImageBitmap(file);
+  const k=Math.min(1,1600/Math.max(bmp.width,bmp.height));
+  const c=document.createElement('canvas');c.width=Math.round(bmp.width*k);c.height=Math.round(bmp.height*k);
+  c.getContext('2d').drawImage(bmp,0,0,c.width,c.height);
+  return new Promise(r=>c.toBlob(r,'image/jpeg',.85));
+}
+async function addFiles(fs){
+  for(const f of fs){ if(!f.type.startsWith('image/'))continue;
+    try{const b=await shrink(f);photos.push({blob:b,url:URL.createObjectURL(b)})}catch(e){setStatus('Une photo n’a pas pu être lue : '+f.name,true)} }
+  drawThumbs();
+}
+function drawThumbs(){
+  $('thumbs').innerHTML=photos.map((p,i)=>`<figure><img src="${p.url}" alt="Photo ${i+1}"><button data-i="${i}" aria-label="Retirer la photo ${i+1}">✕</button></figure>`).join('');
+}
+$('thumbs').addEventListener('click',e=>{const i=e.target.dataset.i;if(i!=null){URL.revokeObjectURL(photos[i].url);photos.splice(i,1);drawThumbs()}});
+$('drop').addEventListener('click',()=>$('files').click());
+$('drop').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();$('files').click()}});
+$('files').addEventListener('change',e=>{addFiles([...e.target.files]);e.target.value=''});
+['dragover','dragenter'].forEach(t=>$('drop').addEventListener(t,e=>{e.preventDefault();$('drop').classList.add('over')}));
+['dragleave','drop'].forEach(t=>$('drop').addEventListener(t,e=>{e.preventDefault();$('drop').classList.remove('over')}));
+$('drop').addEventListener('drop',e=>addFiles([...e.dataTransfer.files]));
+
+function setStatus(t,err,el='status'){const s=$(el);s.textContent=t;s.classList.toggle('err',!!err)}
+
+/* ---------- Claude ---------- */
+const FORMAT=`FORMAT : réponds UNIQUEMENT avec un objet JSON, sans HTML ni texte autour :
+{"titre":"…","matiere":"…","theme":"…",
+ "competences":[{"texte":"Je …","exercices":"1 · 2","points":5}],
+ "exercices":[{"titre":"…","consigne":"…","points":3,"banque":["mot1","mot2"],
+   "items":[
+     {"enonce":"Phrase où les réponses à écrire sont entre doubles crochets : Le [[noyau]] est au centre de la Terre.","points":0.5},
+     {"enonce":"Question à choix","choix":["réponse A","réponse B","réponse C"],"bonnes":[1],"points":0.5},
+     {"enonce":"Question où l'élève rédige","reponse":"Réponse modèle. Critères et réponses à accepter.","lignes":2,"points":1}]}],
+ "remarques":"Conseils pour corriger : pièges, réponses à accepter, points partiels."}
+- "banque" est facultatif (liste de mots ou de signes à placer).
+- Vrai ou faux : "choix":["Vrai","Faux"]. "bonnes" donne les numéros (à partir de 0) des bonnes réponses.
+- La somme des points des items d'un exercice est égale aux points de l'exercice.`;
+
+function rules(){
+  return `Tu es enseignant(e) de ${$('cls').value} en France. Tu prépares une évaluation imprimable avec son corrigé et son barème, comme un professeur des écoles expérimenté.
+RÈGLES :
+- Utilise UNIQUEMENT le contenu des leçons fournies, au niveau ${$('cls').value}, sans sortir du cadre. Reprends le vocabulaire, les règles et les exemples du cahier, mais avec d'autres phrases, mots ou nombres pour ne pas recopier les exercices déjà faits.
+- Couvre tout le contenu de la leçon.
+- 6 à 9 exercices variés : texte à trous, QCM, vrai ou faux, compléter, transformer, questions où l'élève justifie, petite production écrite si c'est pertinent.
+- Total EXACTEMENT 20 points, barème précis par question (quarts de point possibles).
+- Une grille de 4 à 6 compétences qui couvre tous les exercices.
+- Consignes courtes et claires pour un enfant de 9-10 ans. Écris en français (sauf le contenu en anglais pour une leçon d'anglais).
+- Corrigé exact et vérifié (calculs refaits, orthographe parfaite).`;
+}
+function niveauTxt(n){return n==='facile'?'NIVEAU : plus facile que d’habitude (questions guidées, listes de mots, phrases simples, peu de rédaction).':n==='difficile'?'NIVEAU : plus difficile que d’habitude (pièges, transformations, justifications, production écrite).':'NIVEAU : habituel.'}
+
+async function ask(prompt,images,el){
+  if(!sample) throw {code:'none',message:'Claude n’est pas disponible sur cette page.'};
+  const opts={modelTier:'complex',onText:({text})=>setStatus('Claude rédige l’évaluation… ('+text.length+' caractères)',false,el)};
+  if(images&&images.length) opts.images=images;
+  const v=await sample.json(prompt,opts);
+  if(!v||!Array.isArray(v.exercices)||!v.exercices.length) throw {message:'La réponse de Claude est incomplète. Réessaie.'};
+  v.exercices.forEach(e=>{e.items=Array.isArray(e.items)?e.items:[]});
+  return v;
+}
+function errMsg(e){
+  if(e&&e.code==='not_granted')return 'Il faut autoriser l’atelier à utiliser Claude (fenêtre de confirmation).';
+  if(e&&e.code==='rate_limited')return 'Limite d’utilisation atteinte : réessaie dans quelques minutes.';
+  return (e&&e.message)||'Une erreur est survenue. Réessaie.';
+}
+
+$('go').addEventListener('click',async()=>{
+  if(busy)return;
+  const cons=$('cons').value.trim();
+  if(!photos.length&&!cons){setStatus('Ajoute au moins une photo de la leçon (ou décris-la dans les consignes).',true);return}
+  if(photos.length&&sample){try{const lim=await sample.limits();if(!lim.images){setStatus('L’envoi de photos n’est pas disponible ici.',true);return}}catch(e){}}
+  busy=true;$('go').disabled=true;setStatus('Claude lit les photos…');
+  const p=`${rules()}
+${niveauTxt($('niv').value)}
+Matière : ${$('mat').value}.${$('tit').value.trim()?' Leçon : '+$('tit').value.trim()+'.':''}
+${photos.length?'Les photos jointes montrent la leçon (cahier, manuel, fiches).':''}
+${cons?'Consignes de l’enseignant(e) : '+cons:''}
+${FORMAT}`;
+  try{
+    const ev=await ask(p,photos.map(x=>x.blob));
+    await store(ev,{niveau:$('niv').value},null);
+    setStatus('Évaluation prête.');
+    photos.forEach(x=>URL.revokeObjectURL(x.url));photos=[];drawThumbs();
+  }catch(e){setStatus(errMsg(e),true)}
+  busy=false;$('go').disabled=false;
+});
+
+async function rework(instr,asNew){
+  if(busy||!cur)return;busy=true;setStatus('Claude prépare la nouvelle version…',false,'vstatus');
+  const p=`${rules()}
+Voici une évaluation déjà préparée, au format JSON :
+${JSON.stringify(cur)}
+DEMANDE DE L’ENSEIGNANT(E) : ${instr}
+Garde la même leçon et le même format. Sauf demande contraire, le total reste 20 points. Réponds avec l’évaluation complète.
+${FORMAT}`;
+  try{const ev=await ask(p,null,'vstatus');await store(ev,{niveau:asNew||cur._niveau||'habituel'},asNew?null:curId);setStatus('Nouvelle version prête.',false,'vstatus')}
+  catch(e){setStatus(errMsg(e),true,'vstatus')}
+  busy=false;
+}
+$('vE').addEventListener('click',()=>rework('Fais une NOUVELLE évaluation sur la même leçon, PLUS FACILE (questions guidées, listes de mots, phrases simples), avec d’autres questions.','facile'));
+$('vD').addEventListener('click',()=>rework('Fais une NOUVELLE évaluation sur la même leçon, PLUS DIFFICILE (pièges, transformations, justifications, petite production écrite), avec d’autres questions.','difficile'));
+$('vA').addEventListener('click',()=>rework('Fais une AUTRE évaluation de même niveau sur la même leçon, avec d’autres phrases, mots et nombres.',cur&&cur._niveau||'habituel'));
+$('modGo').addEventListener('click',()=>{const t=$('mod').value.trim();if(t){rework('Modifie cette évaluation : '+t+'. Garde tout le reste identique.',null);$('mod').value=''}});
+$('mod').addEventListener('keydown',e=>{if(e.key==='Enter')$('modGo').click()});
+
+/* ---------- stockage ---------- */
+async function store(ev,meta,id){
+  ev._niveau=meta.niveau;
+  id=id||Date.now().toString(36);
+  const rec={titre:String(ev.titre||'Évaluation'),matiere:String(ev.matiere||$('mat').value),niveau:meta.niveau||'habituel',date:Date.now(),ev:JSON.stringify(ev)};
+  if(db&&uid){try{await db.doc(`data/users/${uid}/${id}`).set(rec)}catch(e){setStatus('L’évaluation est affichée mais n’a pas pu être enregistrée.',true)}}
+  else{list=[{id,...rec},...list.filter(x=>x.id!==id)];drawList()}
+  open(id,ev);
+}
+function drawList(){
+  const s=[...list].sort((a,b)=>b.date-a.date);
+  $('empty').hidden=s.length>0;
+  const nv={facile:'plus facile',difficile:'plus difficile',habituel:'habituel'};
+  $('list').innerHTML=s.map(r=>`<li><div><b>${esc(r.titre)}</b><small><span class="tag">${esc(r.matiere)}</span><span class="tag">${esc(nv[r.niveau]||r.niveau)}</span>${esc(new Date(r.date).toLocaleDateString('fr-FR'))}</small></div><button class="sec" data-o="${esc(r.id)}">Ouvrir</button></li>`).join('');
+}
+$('list').addEventListener('click',e=>{const id=e.target.dataset.o;if(!id)return;const r=list.find(x=>x.id===id);if(r){try{open(id,JSON.parse(r.ev))}catch(err){setStatus('Cette évaluation est illisible.',true)}}});
+let delArm=false;
+$('del').addEventListener('click',async()=>{
+  if(!delArm){delArm=true;$('del').textContent='Confirmer la suppression';setTimeout(()=>{delArm=false;$('del').textContent='Supprimer'},4000);return}
+  delArm=false;$('del').textContent='Supprimer';
+  if(db&&uid){try{await db.doc(`data/users/${uid}/${curId}`).delete()}catch(e){setStatus('Suppression impossible.',true,'vstatus');return}}
+  else{list=list.filter(x=>x.id!==curId);drawList()}
+  cur=null;curId=null;$('view').hidden=true;
+});
+
+/* ---------- rendu de la feuille ---------- */
+function blanks(t,K){return esc(t).replace(/\[\[(.+?)\]\]/g,(m,a)=>K?`<span class="bl a">${a}</span>`:'<span class="bl"></span>')}
+function item(it,i,K){
+  let h=`<div class="it"><div class="q"><b>${L[i]||i+1})</b> ${blanks(it.enonce,K)}${K&&it.points?` <span class="pt">(${fmt(it.points)} pt)</span>`:''}</div>`;
+  if(Array.isArray(it.choix)&&it.choix.length){const ok=new Set(it.bonnes||[]);h+=`<div class="ch">${it.choix.map((c,j)=>`<span><i class="bx${K&&ok.has(j)?' x':''}"></i>${esc(c)}</span>`).join('')}</div>`}
+  else if(it.reponse){h+=K?`<div class="ans">${esc(it.reponse)}</div>`:'<div class="ln"></div>'.repeat(Math.min(6,Math.max(1,+it.lignes||2)))}
+  return h+'</div>';
+}
+function sheet(ev,K){
+  const tot=ev.exercices.reduce((s,e)=>s+(+e.points||0),0);
+  const comp=Array.isArray(ev.competences)?ev.competences:[];
+  let h=`<div class="hd"><div><div class="th">${esc(ev.matiere)} · ${esc(ev.theme||'')}</div><h1>${K?'Corrigé et barème <span class="tag">ENSEIGNANT</span>':esc(ev.titre)}</h1>`+
+    (K?`<div class="rq">${esc(ev.titre)} · réponses attendues en rouge.</div>`:'<div class="id"><span>Prénom :</span><span>Date :</span></div>')+
+    `</div><div class="nt"><small>Note</small><b>${K?`<em>${fmt(tot)}</em>`:'&nbsp;&nbsp;&nbsp;'} / ${fmt(tot)}</b></div></div>`;
+  if(!K&&comp.length)h+=`<table><tr><th style="text-align:left">Compétences évaluées</th><th>Exercices</th><th>Acquis</th><th>En cours</th><th>Non acquis</th></tr>${comp.map(c=>`<tr><td>${esc(c.texte)}</td><td style="text-align:center">${esc(c.exercices)}</td><td class="c"></td><td class="c"></td><td class="c"></td></tr>`).join('')}</table>`;
+  ev.exercices.forEach((e,n)=>{
+    h+=`<div class="ex"><h2><span class="n">${n+1}</span>${esc(e.titre)}<span class="p">… / ${fmt(e.points)}</span></h2>`;
+    if(e.consigne)h+=`<p class="cs">${esc(e.consigne)}</p>`;
+    if(Array.isArray(e.banque)&&e.banque.length)h+=`<div class="bk">${e.banque.map(esc).join(' · ')}</div>`;
+    h+=e.items.map((it,i)=>item(it,i,K)).join('')+'</div>';
+  });
+  if(K){
+    if(comp.length)h+=`<div class="ex"><h2><span class="n">✓</span>Récapitulatif du barème<span class="p">${fmt(tot)}</span></h2><table><tr><th style="text-align:left">Compétence</th><th>Exercices</th><th>Points</th></tr>${comp.map(c=>`<tr><td>${esc(c.texte)}</td><td style="text-align:center">${esc(c.exercices)}</td><td style="text-align:center">${fmt(c.points)}</td></tr>`).join('')}</table></div>`;
+    if(ev.remarques)h+=`<p class="rq" style="margin-top:8px">${esc(ev.remarques)}</p>`;
+  }else h+='<p class="ft">Relis bien tes réponses avant de rendre ta copie. Bon courage !</p>';
+  return h;
+}
+function open(id,ev){
+  cur=ev;curId=id;$('view').hidden=false;render();
+  const tot=ev.exercices.reduce((s,e)=>s+(+e.points||0),0);
+  setStatus(Math.abs(tot-20)>.01?`Attention : le total fait ${fmt(tot)} points. Tu peux demander « mets le barème sur 20 ».`:'',Math.abs(tot-20)>.01,'vstatus');
+  $('view').scrollIntoView({behavior:'smooth',block:'start'});
+}
+function render(){if(!cur)return;$('sheet').innerHTML=sheet(cur,mode==='corrige');$('tS').setAttribute('aria-pressed',mode==='sujet');$('tC').setAttribute('aria-pressed',mode==='corrige')}
+$('tS').addEventListener('click',()=>{mode='sujet';render()});
+$('tC').addEventListener('click',()=>{mode='corrige';render()});
+
+/* ---------- téléchargement ---------- */
+function fullDoc(ev,K){
+  return `<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><title>${esc(ev.titre)} - ${K?'corrigé':'sujet'}</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Lilita+One&display=swap"><style>${$('sheetcss').textContent}body{margin:0;background:#e6e9f0}.paper{margin:16px auto}.np{text-align:center;margin:12px}.np button{font:16px sans-serif;padding:10px 22px;cursor:pointer}@media print{body{background:#fff}.np{display:none}.paper{margin:0;padding:0;box-shadow:none;max-width:none}}@page{size:A4;margin:13mm}</style></head><body><div class="np"><button onclick="print()">Imprimer</button></div><div class="paper">${sheet(ev,K)}</div></body></html>`;
+}
+const slug=s=>String(s||'evaluation').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-zA-Z0-9]+/g,'-').replace(/^-|-$/g,'').toLowerCase().slice(0,50)||'evaluation';
+async function save(K){
+  if(!cur)return;
+  if(!dl){$('dlnote').hidden=false;return}
+  try{await dl.save({filename:`${slug(cur.titre)}-${K?'corrige':'sujet'}.html`,data:fullDoc(cur,K)})}catch(e){setStatus('Téléchargement annulé ou refusé.',true,'vstatus')}
+}
+$('dS').addEventListener('click',()=>save(false));
+$('dC').addEventListener('click',()=>save(true));
+
+/* ---------- capacités ---------- */
+drawList();
+(async()=>{sample=await claude.use('sample');if(!sample){setStatus('Claude n’est pas disponible ici : ouvre l’atelier sur claude.ai.',true);$('go').disabled=true}})();
+(async()=>{dl=await claude.use('downloads');if(!dl){$('dS').hidden=true;$('dC').hidden=true;$('dlnote').hidden=false}})();
+(async()=>{
+  db=await claude.use('db');const user=await claude.use('user');
+  if(!db||!user){db=null;return}
+  try{uid=await user.id()}catch(e){db=null;return}
+  if(!uid){db=null;return}
+  db.collection(`data/users/${uid}`).onSnapshot(snap=>{
+    list=snap.docs.map(d=>({id:d.id,...d.data()}));drawList();
+    if(curId&&!list.find(x=>x.id===curId)&&!snap.metadata?.fromCache){/* supprimée ailleurs */}
+  },()=>setStatus('L’historique n’a pas pu être chargé.',true));
+})();
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('#tit,#cons,#mat,#niv,#cls').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
