@@ -7,13 +7,14 @@
 <meta name="claude:search" content="Page de révision interactive d'histoire pour le CM1 sur les Mérovingiens et les Carolingiens : Clovis, Charlemagne et la fin de l'empire carolingien. On explore une frise chronologique cliquable, on relit l'essentiel de chaque séance, puis on s'entraîne avec des QCM, des textes à trous, une frise à remettre dans l'ordre, des devinettes et des cartes de vocabulaire. Le score se met à jour au fur et à mesure.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Lilita+One&display=swap">
 <style>
-:root{color-scheme:light dark;
---bg:light-dark(#ffffff,#10172b);--ink:light-dark(#18203a,#eef1fb);--soft:light-dark(#f1f4fc,#1a2340);--line:light-dark(#d6dcee,#2e3a60);
---blue:light-dark(#1f4fa3,#2a5cc0);--red:light-dark(#d2381f,#ff7a5c);--gold:#f2b705;--ok:light-dark(#1b8a4a,#4cd68a);--ko:light-dark(#c62828,#ff7b7b);--mute:light-dark(#56607e,#aab3d1)}
+:root{color-scheme:light dark;--gold:#f2b705}
+:root{--bg:#ffffff;--ink:#18203a;--soft:#f1f4fc;--line:#d6dcee;--blue:#1f4fa3;--red:#d2381f;--ok:#1b8a4a;--ko:#c62828;--mute:#56607e;--c9:#fff6d6;--c10:#eef3ff;--c11:#dbe9ff;--c12:#e3f6ea;--c13:#fde6e6}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#10172b;--ink:#eef1fb;--soft:#1a2340;--line:#2e3a60;--blue:#2a5cc0;--red:#ff7a5c;--ok:#4cd68a;--ko:#ff7b7b;--mute:#aab3d1;--c9:#3a3214;--c10:#1d2a52;--c11:#1d2a52;--c12:#143524;--c13:#3d1a1a}}
+:root[data-theme=dark]{--bg:#10172b;--ink:#eef1fb;--soft:#1a2340;--line:#2e3a60;--blue:#2a5cc0;--red:#ff7a5c;--ok:#4cd68a;--ko:#ff7b7b;--mute:#aab3d1;--c9:#3a3214;--c10:#1d2a52;--c11:#1d2a52;--c12:#143524;--c13:#3d1a1a}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:20px;scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Andika","Verdana",sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Andika","Verdana",sans-serif;overflow-x:hidden;overflow-x:clip}
 h1,h2,h3{font-family:"Lilita One","Arial Rounded MT Bold",sans-serif;font-weight:400;line-height:1.08;margin:0}
 h1{font-size:clamp(34px,6vw,52px)}
 h2{font-size:clamp(28px,4vw,38px);margin-bottom:14px}
@@ -77,8 +78,8 @@ section.band:nth-of-type(odd) .card{background:var(--soft);border-color:transpar
 .facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:10px;margin:8px 0 18px}
 .facts div{border-radius:12px;padding:12px;background:var(--blue);color:#fff}
 .facts div .big{color:var(--gold)}
-.warn{border-left:5px solid var(--gold);padding:8px 12px;background:light-dark(#fff6d6,#3a3214);border-radius:0 10px 10px 0;margin:12px 0}
-blockquote{margin:8px 0;padding:10px 14px;border-left:4px solid var(--blue);background:light-dark(#eef3ff,#1d2a52);border-radius:0 10px 10px 0;font-style:italic}
+.warn{border-left:5px solid var(--gold);padding:8px 12px;background:var(--c9);border-radius:0 10px 10px 0;margin:12px 0}
+blockquote{margin:8px 0;padding:10px 14px;border-left:4px solid var(--blue);background:var(--c10);border-radius:0 10px 10px 0;font-style:italic}
 blockquote cite{display:block;font-style:normal;font-size:14px;color:var(--mute);margin-top:4px}
 
 /* Arbre */
@@ -96,7 +97,7 @@ blockquote cite{display:block;font-style:normal;font-size:14px;color:var(--mute)
 .verdun b{display:block;font-size:16px}
 
 /* Invasions */
-.inv{position:relative;aspect-ratio:4/3;max-width:440px;margin:6px auto;background:light-dark(#dbe9ff,#1d2a52);border-radius:14px;overflow:hidden}
+.inv{position:relative;aspect-ratio:4/3;max-width:440px;margin:6px auto;background:var(--c11);border-radius:14px;overflow:hidden}
 .inv svg{width:100%;height:100%;display:block}
 
 /* Quiz */
@@ -119,8 +120,8 @@ blockquote cite{display:block;font-style:normal;font-size:14px;color:var(--mute)
 .act .help{color:var(--mute);font-size:15px;margin-bottom:10px}
 .txt{line-height:2.4;margin-bottom:4px}
 .txt select{min-height:40px;font-size:16px;border:2px solid var(--line);border-radius:8px;background:var(--soft);padding:2px 6px;max-width:100%}
-.txt select.ok{border-color:var(--ok);background:light-dark(#e3f6ea,#143524)}
-.txt select.ko{border-color:var(--ko);background:light-dark(#fde6e6,#3d1a1a)}
+.txt select.ok{border-color:var(--ok);background:var(--c12)}
+.txt select.ko{border-color:var(--ko);background:var(--c13)}
 .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px}
 .btn{min-height:44px;border:0;border-radius:10px;padding:8px 18px;background:var(--blue);color:#fff;font-weight:700}
 .btn.alt{background:var(--soft);color:var(--ink);border:2px solid var(--line)}
