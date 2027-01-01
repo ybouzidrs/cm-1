@@ -1,0 +1,75 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><title>Évaluation bilan d’histoire (difficile) · Mérovingiens et Carolingiens</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Lilita+One&display=swap"><style>
+@page { size: A4; margin: 14mm 14mm 14mm 14mm; }
+* { box-sizing: border-box; }
+html, body { margin: 0; background: #fff; color: #111; }
+body { font-family: "Andika", "Verdana", sans-serif; font-size: 11.5pt; line-height: 1.45; }
+h1, h2, .disp { font-family: "Lilita One", "Arial Rounded MT Bold", sans-serif; font-weight: 400; letter-spacing: .01em; }
+.head { display: grid; grid-template-columns: 1fr auto; gap: 10px 16px; align-items: stretch; border: 2px solid #111; border-radius: 10px; padding: 10px 14px; }
+.head h1 { font-size: 20pt; margin: 0; line-height: 1.1; }
+.head .theme { font-size: 11pt; color: #444; text-transform: uppercase; letter-spacing: .1em; font-weight: 700; }
+.ident { display: flex; gap: 18px; margin-top: 8px; }
+.ident span { flex: 1; border-bottom: 1.5px dotted #333; padding-bottom: 2px; }
+.note { border: 2px solid #111; border-radius: 10px; width: 92px; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.note small { font-size: 9pt; text-transform: uppercase; letter-spacing: .08em; }
+.note b { font-family: "Lilita One", sans-serif; font-weight: 400; font-size: 20pt; }
+.note b em { font-style: normal; color: #c0392b; }
+table.comp { width: 100%; border-collapse: collapse; margin: 10px 0 4px; font-size: 10pt; }
+table.comp th, table.comp td { border: 1.2px solid #555; padding: 4px 6px; }
+table.comp th { background: #eee; font-weight: 700; }
+table.comp td.c { width: 62px; text-align: center; }
+.ex { break-inside: avoid; margin-top: 14px; }
+.ex h2 { font-size: 13.5pt; margin: 0 0 6px; display: flex; align-items: baseline; gap: 10px; border-bottom: 2px solid #111; padding-bottom: 3px; }
+.ex h2 .n { display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: #111; color: #fff; font-size: 12pt; }
+.ex h2 .pts { margin-left: auto; font-family: "Andika", sans-serif; font-size: 10pt; font-weight: 700; border: 1.2px solid #111; border-radius: 6px; padding: 0 6px; }
+.consigne { font-weight: 700; margin: 0 0 6px; }
+.blank { display: inline-block; min-width: 110px; border-bottom: 1.5px dotted #222; height: 1.15em; vertical-align: baseline; }
+.blank.s { min-width: 55px; }
+.blank.l { min-width: 170px; }
+.ans { color: #c0392b; font-weight: 700; }
+.blank.filled { min-width: 0; border-bottom: 1.5px solid #c0392b; height: auto; padding: 0 4px; }
+.line { border-bottom: 1.5px dotted #222; height: 26px; }
+.lines { margin: 2px 0 8px; }
+.answer-box { color: #c0392b; font-weight: 700; border-left: 3px solid #c0392b; padding: 2px 10px; margin: 4px 0 8px; }
+.bareme { font-size: 9.5pt; color: #555; font-weight: 400; }
+ol.alpha { list-style: none; padding: 0; margin: 0; display: grid; gap: 7px; }
+ol.alpha li { display: grid; grid-template-columns: 22px 1fr; gap: 4px; }
+.def { display: grid; grid-template-columns: 1fr 190px; gap: 10px; align-items: end; }
+.def .blank { width: 100%; min-width: 0; }
+.relie { display: grid; grid-template-columns: 1fr 40px 60px 40px 1fr; row-gap: 12px; align-items: center; }
+.relie .dot { text-align: center; font-size: 16pt; line-height: 1; }
+.bank { border: 1.5px dashed #555; border-radius: 8px; padding: 5px 10px; margin: 4px 0 8px; font-weight: 700; text-align: center; word-spacing: 4px; }
+.texte { line-height: 2.2; margin: 0; }
+table.vf { width: 100%; border-collapse: collapse; }
+table.vf td, table.vf th { border: 1.2px solid #555; padding: 5px 8px; }
+table.vf th { background: #eee; }
+table.vf td.c, table.vf th.c { width: 54px; text-align: center; }
+.box { display: inline-block; width: 15px; height: 15px; border: 1.5px solid #111; border-radius: 3px; vertical-align: middle; }
+.box.x { background: #c0392b; border-color: #c0392b; }
+svg { display: block; width: 100%; height: auto; margin: 0 auto; }
+svg.earth { max-width: 128mm; }
+svg.volc { max-width: 165mm; }
+svg text { font-family: "Andika", sans-serif; }
+.foot { margin-top: 14px; text-align: center; font-size: 9pt; color: #666; }
+.tag { display: inline-block; background: #c0392b; color: #fff; font-family: "Lilita One", sans-serif; padding: 2px 10px; border-radius: 6px; font-size: 12pt; letter-spacing: .05em; }
+.pagebreak { break-before: page; }
+
+table.grid { width: 100%; border-collapse: collapse; }
+table.grid td, table.grid th { border: 1.2px solid #555; padding: 6px 8px; vertical-align: top; }
+table.grid th { background: #eee; font-size: 10.5pt; }
+.qcm { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 22px; }
+.qcm .q { font-weight: 700; margin-bottom: 2px; }
+.qcm .opts { display: flex; flex-direction: column; gap: 2px; }
+.rel { display: grid; row-gap: 9px; align-items: center; }
+.rel .dot { text-align: center; font-size: 16pt; }
+.doc { border: 1.5px solid #555; border-radius: 8px; padding: 6px 12px; background: #fafafa; font-size: 10.5pt; line-height: 1.5; margin: 4px 0 6px; }
+.doc .src { font-size: 9pt; color: #555; text-align: right; }
+.doc b.t { display: block; font-size: 10pt; }
+.frise { display: grid; grid-template-columns: repeat(8, 1fr); gap: 6px; margin: 6px 0; }
+.frise div { border: 1.5px solid #333; border-radius: 6px; padding: 4px; font-size: 9.5pt; text-align: center; min-height: 58px; display: flex; flex-direction: column; justify-content: space-between; }
+.frise .num { font-family: "Lilita One", sans-serif; font-size: 13pt; border-top: 1px dotted #333; margin-top: 4px; min-height: 22px; }
+.tree { display: grid; justify-items: center; gap: 2px; font-size: 10.5pt; }
+.tree .p { border: 1.5px solid #333; border-radius: 6px; padding: 3px 12px; min-width: 190px; text-align: center; }
+.tree .sons { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.tree .sons .p { min-width: 0; }
+.err { line-height: 2; }
+</style></head><body><div class="head"><div><div class="theme">Histoire · Thème 1 · Le temps des rois · Bilan niveau difficile</div><h1>Évaluation d’histoire</h1><div class="ident"><span>Prénom :</span><span>Date :</span></div></div><div class="note"><small>Note</small><b>&nbsp;&nbsp;&nbsp; / 20</b></div></div><table class="comp"><tr><th style="text-align:left">Compétences évaluées</th><th>Exercices</th><th class="c">Acquis</th><th class="c">En cours</th><th class="c">Non acquis</th></tr><tr><td>Je range des événements dans l’ordre, je trouve leur siècle et je calcule des durées.</td><td style="text-align:center">1</td><td class="c"></td><td class="c"></td><td class="c"></td></tr><tr><td>Je connais l’histoire de Clovis et je repère des erreurs.</td><td style="text-align:center">2</td><td class="c"></td><td class="c"></td><td class="c"></td></tr><tr><td>J’analyse des documents historiques.</td><td style="text-align:center">3</td><td class="c"></td><td class="c"></td><td class="c"></td></tr><tr><td>Je compare Clovis et Charlemagne.</td><td style="text-align:center">4</td><td class="c"></td><td class="c"></td><td class="c"></td></tr><tr><td>J’explique par écrit pourquoi l’empire carolingien disparaît.</td><td style="text-align:center">5</td><td class="c"></td><td class="c"></td><td class="c"></td></tr><tr><td>Je connais le vocabulaire et les personnages de la leçon.</td><td style="text-align:center">6</td><td class="c"></td><td class="c"></td><td class="c"></td></tr></table><section class="ex"><h2><span class="n">1</span>Se repérer dans le temps<span class="pts">… / 4</span></h2><p class="consigne">a) Numérote ces événements de 1 (le plus ancien) à 8 (le plus récent).</p><div class="frise"><div><span>Traité de Verdun</span><span class="num"></span></div><div><span>Clovis devient roi des Francs</span><span class="num"></span></div><div><span>Hugues Capet devient roi</span><span class="num"></span></div><div><span>Chute de l’Empire romain</span><span class="num"></span></div><div><span>Charlemagne couronné empereur</span><span class="num"></span></div><div><span>Baptême de Clovis</span><span class="num"></span></div><div><span>Siège de Paris par les Vikings</span><span class="num"></span></div><div><span>Pépin le Bref devient roi</span><span class="num"></span></div></div><p class="consigne">b) Écris en chiffres romains le siècle de chaque date. <span style="font-weight:400">(Rappel : le IX<sup>e</sup> siècle va de 801 à 900.)</span></p><table class="grid" style="text-align:center"><tr><th>496 : baptême de Clovis</th><th>800 : Charlemagne empereur</th><th>843 : traité de Verdun</th><th>987 : Hugues Capet</th></tr><tr style="height:30px"><td></td><td></td><td></td><td></td></tr></table><ol class="alpha" style="margin-top:8px"><li><span>c)</span><span>Combien d’années séparent le baptême de Clovis (496) du couronnement de Charlemagne (800) ? <span class="blank l"></span></span></li><li><span>d)</span><span>Les Carolingiens règnent de 751 à 987. Pendant combien d’années ? <span class="blank l"></span></span></li></ol></section><section class="ex"><h2><span class="n">2</span>Le texte plein d’erreurs<span class="pts">… / 3</span></h2><p class="consigne">Ce résumé contient <u>6 erreurs</u>. Souligne-les, puis écris la bonne réponse en dessous.</p><div class="doc err">En 476, Clovis devient roi des Francs. Il conquiert toute la Gaule, y compris le royaume des Burgondes. Pendant la bataille de Soissons, contre les Alamans, il promet de devenir chrétien s’il gagne. Il est baptisé à Reims par le pape Rémi. À sa mort, en 511, sa capitale est Aix-la-Chapelle. Il a fondé la dynastie des Carolingiens.</div><div class="lines"><div class="line"></div><div class="line"></div><div class="line"></div></div></section><section class="ex"><h2><span class="n">3</span>Analyser des documents<span class="pts">… / 4</span></h2><div style="display:grid;grid-template-columns:1fr 1fr;gap:12px"><div class="doc"><b class="t">Document 1</b>« Le jour de la Nativité du Seigneur, à Rome, alors que le roi se relevait de sa prière devant l’autel, le pape Léon lui posa une couronne sur la tête, et tout le peuple romain l’acclama : « À Charles, couronné par Dieu, grand et pacifique empereur des Romains, vie et victoire ! » »<div class="src">D’après les Annales royales des Francs, IX<sup>e</sup> siècle</div></div><div class="doc"><b class="t">Document 2</b>« Nous voulons que nos envoyés parcourent tout notre empire. Qu’ils vérifient si les comtes rendent bien la justice, s’ils protègent les églises, les veuves et les orphelins, et s’ils obéissent aux ordres de l’empereur. Qu’ils nous rapportent tout ce qu’ils ont vu. »<div class="src">D’après un texte de loi de Charlemagne (un capitulaire), 802</div></div></div><ol class="alpha"><li><span>a)</span><span>Document 1 : quel événement est raconté ? Donne la date précise (jour, mois, année), le lieu et le nom de celui qui pose la couronne.</span></li></ol><div class="lines"><div class="line"></div></div><ol class="alpha"><li><span>b)</span><span>Cite deux attributs impériaux que porte un empereur. <span class="blank l"></span></span></li><li><span>c)</span><span>Document 2 : comment appelle-t-on ces « envoyés » ? <span class="blank l"></span> Que doivent-ils vérifier ?</span></li></ol><div class="lines"><div class="line"></div></div><ol class="alpha"><li><span>d)</span><span>D’après toi, pourquoi Charlemagne a-t-il besoin de ces envoyés ?</span></li></ol><div class="lines"><div class="line"></div><div class="line"></div></div></section><section class="ex"><h2><span class="n">4</span>Comparer Clovis et Charlemagne<span class="pts">… / 4</span></h2><p class="consigne">Complète le tableau.</p><table class="grid"><tr><th style="width:36%"></th><th>Clovis</th><th>Charlemagne</th></tr><tr style="height:32px"><td><b>Sa dynastie</b></td><td></td><td></td></tr><tr style="height:32px"><td><b>Son titre le plus élevé</b></td><td></td><td></td></tr><tr style="height:32px"><td><b>Sa capitale</b></td><td></td><td></td></tr><tr style="height:32px"><td><b>L’homme d’Église qui joue un grand rôle dans sa vie</b></td><td></td><td></td></tr></table></section><section class="ex"><h2><span class="n">5</span>J’explique<span class="pts">… / 3</span></h2><p class="consigne">En quelques phrases (5 lignes environ), explique pourquoi l’empire carolingien disparaît. Utilise au moins trois de ces mots : <i>Louis le Pieux · comtes · traité de Verdun · Vikings · piller · Hugues Capet</i>.</p><div class="lines"><div class="line"></div><div class="line"></div><div class="line"></div><div class="line"></div><div class="line"></div><div class="line"></div></div></section><section class="ex"><h2><span class="n">6</span>Vocabulaire et personnages<span class="pts">… / 2</span></h2><ol class="alpha"><li><span>a)</span><span>Explique avec tes mots ce qu’est une <b>dynastie</b>.</span></li></ol><div class="lines"><div class="line"></div></div><ol class="alpha"><li><span>b)</span><span>Explique pourquoi le royaume des Francs est une <b>monarchie</b>.</span></li></ol><div class="lines"><div class="line"></div></div><ol class="alpha"><li><span>c)</span><span>Je suis comte de Paris. En 885, j’ai défendu la ville contre les Vikings, puis je suis devenu roi. Qui suis-je ? <span class="blank "></span></span></li><li><span>d)</span><span>J’étais maire du palais. En 751, j’ai pris la place du dernier roi mérovingien. Qui suis-je ? <span class="blank "></span></span></li></ol></section><p class="foot">Prends ton temps, relis tes phrases et vérifie tes calculs. Bon courage !</p></body></html>
