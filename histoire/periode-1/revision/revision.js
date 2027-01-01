@@ -1,6 +1,8 @@
 // Programme de la page de révision « Le temps des rois ».
 // Écrit sans syntaxe récente pour fonctionner aussi sur les anciens iPad (Safari 15).
-{
+// Tout est enfermé dans une fonction (et non un simple bloc) : les anciens Safari ne retrouvaient pas les variables d’un bloc.
+(function(){
+"use strict";
 const EV=[
  {y:476,t:"Chute de l’Empire romain d’Occident",d:"C’est le début du Moyen Âge."},
  {y:481,t:"Clovis devient roi des Francs",d:"Il a 15 ans. Son royaume est petit, au nord de la Gaule."},
@@ -221,4 +223,4 @@ const start=d=>{if(d&&d.q)S=Object.assign(blank(),d);render();};
 const hot=window.claude&&window.claude.hot;
 if(hot&&hot.snapshot)hot.snapshot(()=>S);
 if(hot&&hot.ready)hot.ready(start);else start((hot&&hot.data)||{});
-}
+})();
